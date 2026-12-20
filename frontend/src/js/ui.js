@@ -107,8 +107,13 @@ window.CPM_UI = (function () {
 
     if (toggle) {
       toggle.addEventListener("click", () => {
-        sidebar.classList.toggle("open");
-        overlay.classList.toggle("open");
+        if (window.matchMedia("(max-width: 820px)").matches) {
+          sidebar.classList.toggle("open");
+          overlay.classList.toggle("open");
+        } else {
+          document.body.classList.toggle("sidebar-collapsed");
+          toggle.setAttribute("aria-label", document.body.classList.contains("sidebar-collapsed") ? "Expand navigation" : "Collapse navigation");
+        }
       });
     }
     if (overlay) overlay.addEventListener("click", closeMobileSidebar);

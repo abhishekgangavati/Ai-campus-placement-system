@@ -118,6 +118,24 @@ def skill_gap_analysis(
     return recommend_skill_gaps(**payload)
 
 
+def career_plan(candidate_skills: Iterable[str], job_skill_sets: list[Iterable[str]], readiness_score: int) -> dict[str, Any]:
+    ai_url = current_app.config.get("AI_SERVICE_URL", "")
+    payload = {
+        "candidate_skills": list(candidate_skills),
+        "job_skill_sets": [list(skills) for skills in job_skill_sets],
+        "readiness_score": readiness_score,
+    }
+    if ai_url:
+        try:
+            return _post_json(f"{ai_url.rstrip('/')}/ai/recommend/career-plan", payload)
+        except Exception as exc:
+            logger.warning("Remote AI career-plan service failed (%s); falling back to local module.", exc)
+
+    from ai.recommendations.skill_gap import build_career_plan
+
+    return build_career_plan(**payload)
+
+
 def normalize_skill(raw: str) -> str:
     from ai.resume_parser.skill_extractor import get_skill_category, normalize_skill_name
 

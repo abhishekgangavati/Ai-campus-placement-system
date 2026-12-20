@@ -8,7 +8,7 @@ from flask import Blueprint, g, jsonify, request
 
 from app.database.db import get_db, utc_now_iso
 from app.models.entities import get_student_bundle
-from app.services.ai_client import analyze_resume, match_job, readiness_estimate, skill_gap_analysis
+from app.services.ai_client import analyze_resume, career_plan, match_job, readiness_estimate, skill_gap_analysis
 from app.services.file_service import resolve_resume_path
 from app.utils.errors import api_error
 from app.utils.security import roles_required
@@ -178,3 +178,27 @@ def ai_skill_gap():
         result = skill_gap_analysis(student["skill_names"], job_skill_sets=job_skill_sets)
 
     return jsonify({"skill_gap": result})
+
+
+@ai_bp.get("/career-plan")
+@roles_required("student")
+def ai_career_plan():
+    db = get_db()
+    student = get_student_bundle(db, user_id=g.current_user["id"])
+    if not student:
+        return api_error("NOT_FOUND", "Student profile not found.", 404)
+
+    rows = db.execute("SELECT required_skills_json FROM jobs WHERE status = 'published'").fetchall()
+    job_skill_sets = [json.loads(row["required_skills_json"] or "[]") for row in rows]
+    features = {
+        "cgpa": student["cgpa"],
+        "backlog_count": student["backlog_count"],
+        "skill_count": len(student["skill_names"]),
+        "project_count": len(student["projects"]),
+        "internship_count": len(student["internships"]),
+        "certification_count": len(student["certifications"]),
+        "has_resume": student["active_resume"] is not None,
+    }
+    readiness = readiness_estimate(features)
+    result = career_plan(student["skill_names"], job_skill_sets, int(readiness["readiness_score"]))
+    return jsonify({"career_plan": result})

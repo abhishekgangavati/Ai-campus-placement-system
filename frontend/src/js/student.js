@@ -501,12 +501,14 @@
 
   // Insights
   async function loadInsights() {
-    const [rRes, gRes] = await Promise.all([
+    const [rRes, gRes, cRes] = await Promise.all([
       CPM_API.get("/api/ai/readiness"),
       CPM_API.get("/api/ai/skill-gap"),
+      CPM_API.get("/api/ai/career-plan"),
     ]);
     readinessData = rRes.readiness;
     const gap = gRes.skill_gap;
+    const careerPlan = cRes.career_plan;
 
     document.getElementById("fullReadinessBody").innerHTML = `
       <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:0.5rem;">
@@ -527,6 +529,20 @@
         )
         .join("")}
     `;
+
+    document.getElementById("careerPlanBody").innerHTML = `
+      <p style="font-size:0.88rem;margin-bottom:0.9rem;">${escapeHtml(careerPlan.summary)}</p>
+      ${careerPlan.positioning.length ? `<div class="chip-list" style="margin-bottom:1rem;">${careerPlan.positioning.map((skill) => `<span class="chip chip-match">${escapeHtml(skill)}</span>`).join("")}</div>` : ""}
+      <div class="plan-grid">
+        ${careerPlan.phases.map((phase) => `
+          <article class="plan-phase">
+            <h3>${escapeHtml(phase.period)}</h3>
+            <p style="font-size:0.82rem;margin-bottom:0.5rem;">${escapeHtml(phase.objective)}</p>
+            <ul>
+              ${phase.actions.map((action) => `<li><strong>${escapeHtml(action.action)}</strong><br><span>${escapeHtml(action.output)}</span></li>`).join("")}
+            </ul>
+          </article>`).join("")}
+      </div>`;
 
     document.getElementById("skillGapBody").innerHTML = gap.skill_gaps.length
       ? `<p style="font-size:0.88rem;">${escapeHtml(gap.summary)}</p>` +

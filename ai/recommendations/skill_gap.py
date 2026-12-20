@@ -175,3 +175,50 @@ def recommend_skill_gaps(
         ),
         "model_version": RECOMMENDATION_VERSION,
     }
+
+
+def build_career_plan(
+    candidate_skills: Iterable[str] | None,
+    job_skill_sets: list[Iterable[str]] | None,
+    readiness_score: int,
+) -> dict[str, Any]:
+    """Build an explainable 30/60/90-day plan from profile and market signals."""
+    gap_result = recommend_skill_gaps(candidate_skills, job_skill_sets=job_skill_sets)
+    top_gaps = gap_result["skill_gaps"][:4]
+
+    first_phase = [
+        {
+            "action": f"Build a focused demonstration of {item['skill']}",
+            "output": item["recommended_practice"],
+            "effort": item["estimated_effort"],
+        }
+        for item in top_gaps[:2]
+    ] or [{"action": "Strengthen two portfolio projects", "output": "Document measurable outcomes and architecture", "effort": "2 weeks"}]
+
+    second_phase = [
+        {
+            "action": f"Add {item['skill']} evidence to your profile",
+            "output": item["learning_focus"],
+            "effort": item["estimated_effort"],
+        }
+        for item in top_gaps[2:] 
+    ] or [{"action": "Prepare structured interview stories", "output": "Create 5 STAR-format project stories", "effort": "1 week"}]
+
+    interview_focus = "resume refinement and technical fundamentals"
+    if readiness_score >= 75:
+        interview_focus = "company-specific interview preparation and portfolio polish"
+    elif readiness_score < 55:
+        interview_focus = "core skill rebuilding, assessment practice, and profile completion"
+
+    return {
+        "plan_version": "career-plan-v1.0",
+        "readiness_score": readiness_score,
+        "positioning": gap_result["strengths"][:5],
+        "target_gaps": [item["skill"] for item in top_gaps],
+        "phases": [
+            {"period": "Next 30 days", "objective": "Close the highest-impact gaps", "actions": first_phase},
+            {"period": "Days 31-60", "objective": "Convert learning into visible evidence", "actions": second_phase},
+            {"period": "Days 61-90", "objective": interview_focus, "actions": [{"action": "Run a weekly mock interview loop", "output": "Track communication, correctness, and time-to-solution", "effort": "Ongoing"}]},
+        ],
+        "summary": f"Prioritize {len(top_gaps)} market-visible skill gap(s) from active placement demand. Readiness is {readiness_score}/100.",
+    }
