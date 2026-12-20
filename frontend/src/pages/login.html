@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — CampusPilot AI</title>
+  <meta name="description" content="Sign in to your Student, Recruiter, Faculty Mentor, or Placement Officer workspace." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+</head>
+<body>
+  <div class="auth-shell">
+    <aside class="auth-visual-panel">
+      <a href="/" class="brand brand-light">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path>
+          </svg>
+        </span>
+        <span>CampusPilot AI</span>
+      </a>
+      <div>
+        <h1>Welcome back to your placement workspace.</h1>
+        <p>Access live campus drives, explainable skill matches, applicant review queues, and placement analytics in one secure portal.</p>
+        <img src="/assets/images/campus-recruitment.jpg" alt="Students and mentors collaborating on campus placement preparation" />
+      </div>
+      <div style="font-size:0.84rem;color:var(--sage);">
+        Protected with PBKDF2 password hashing, server-side sessions, and role-based access control.
+      </div>
+    </aside>
+
+    <main class="auth-form-panel">
+      <div style="margin-bottom:1.5rem;">
+        <a href="/" style="font-size:0.88rem;font-weight:600;">&larr; Back to Home</a>
+      </div>
+      <h2>Sign in</h2>
+      <p>Use your institutional email and password to continue.</p>
+
+      <div id="loginError" class="alert alert-danger" style="display:none;" role="alert"></div>
+      <div id="loginInfo" class="alert alert-success" style="display:none;" role="status"></div>
+
+      <form id="loginForm" novalidate>
+        <div class="form-group">
+          <label for="loginEmail">Email address</label>
+          <input type="email" id="loginEmail" name="email" autocomplete="email" placeholder="you@campus.edu" required />
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <div class="password-wrap">
+            <input type="password" id="loginPassword" name="password" autocomplete="current-password" placeholder="Enter your password" required />
+            <button type="button" class="password-toggle" id="togglePwBtn" aria-label="Show password">Show</button>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;margin-bottom:1.1rem;">
+          <button type="button" class="btn btn-ghost btn-sm" id="forgotPwBtn" style="padding:0.2rem 0.45rem;">Forgot password?</button>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block btn-lg" id="loginSubmitBtn">Sign In</button>
+      </form>
+
+      <p style="margin-top:1.25rem;font-size:0.9rem;text-align:center;">
+        New here? <a href="/register" style="font-weight:600;">Create an account</a>
+      </p>
+
+      <div class="demo-accounts-box">
+        <div class="demo-accounts-title">Demo Prototype Accounts (Click to Autofill)</div>
+        <div class="demo-chip-grid">
+          <button type="button" class="demo-chip" data-email="student@campus.edu" data-pw="Student@123">
+            <strong>Student</strong>
+            <span>student@campus.edu</span>
+          </button>
+          <button type="button" class="demo-chip" data-email="recruiter@verdanttech.in" data-pw="Recruiter@123">
+            <strong>Recruiter</strong>
+            <span>recruiter@verdanttech.in</span>
+          </button>
+          <button type="button" class="demo-chip" data-email="mentor@campus.edu" data-pw="Mentor@123">
+            <strong>Faculty Mentor</strong>
+            <span>mentor@campus.edu</span>
+          </button>
+          <button type="button" class="demo-chip" data-email="admin@campus.edu" data-pw="Admin@123">
+            <strong>Placement Officer</strong>
+            <span>admin@campus.edu</span>
+          </button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/ui.js"></script>
+  <script>
+    (function () {
+      const form = document.getElementById("loginForm");
+      const emailEl = document.getElementById("loginEmail");
+      const pwEl = document.getElementById("loginPassword");
+      const errEl = document.getElementById("loginError");
+      const infoEl = document.getElementById("loginInfo");
+      const submitBtn = document.getElementById("loginSubmitBtn");
+
+      document.getElementById("togglePwBtn").addEventListener("click", (e) => {
+        const isPw = pwEl.type === "password";
+        pwEl.type = isPw ? "text" : "password";
+        e.target.textContent = isPw ? "Hide" : "Show";
+      });
+
+      document.querySelectorAll(".demo-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          emailEl.value = chip.dataset.email;
+          pwEl.value = chip.dataset.pw;
+          errEl.style.display = "none";
+          infoEl.textContent = `Filled demo ${chip.querySelector("strong").textContent} credentials. Click Sign In to continue.`;
+          infoEl.style.display = "flex";
+        });
+      });
+
+      // Pre-fill demo account hint if ?role= passed
+      const roleHint = new URLSearchParams(window.location.search).get("role");
+      const roleDefaults = {
+        student: ["student@campus.edu", "Student@123"],
+        recruiter: ["recruiter@verdanttech.in", "Recruiter@123"],
+        mentor: ["mentor@campus.edu", "Mentor@123"],
+        admin: ["admin@campus.edu", "Admin@123"],
+      };
+      if (roleHint && roleDefaults[roleHint]) {
+        emailEl.value = roleDefaults[roleHint][0];
+      }
+
+      document.getElementById("forgotPwBtn").addEventListener("click", () => {
+        CPM_UI.openModal(
+          "Password Recovery",
+          `<p>Enter your institutional email address to record a recovery request.</p>
+           <div class="form-group">
+             <label for="resetEmail">Institutional email</label>
+             <input type="email" id="resetEmail" placeholder="you@campus.edu" value="${CPM_UI.escapeHtml(emailEl.value)}" />
+           </div>
+           <div id="resetMsg" class="alert alert-info" style="display:none;"></div>`,
+          `<button class="btn btn-outline btn-sm" onclick="CPM_UI.closeModal()">Cancel</button>
+           <button class="btn btn-primary btn-sm" id="sendResetBtn">Submit Request</button>`
+        );
+        document.getElementById("sendResetBtn").addEventListener("click", async () => {
+          const resetEmail = document.getElementById("resetEmail").value.trim();
+          const msgEl = document.getElementById("resetMsg");
+          try {
+            const res = await CPM_API.post("/api/auth/forgot-password", { email: resetEmail });
+            msgEl.textContent = res.message;
+            msgEl.className = "alert alert-success";
+            msgEl.style.display = "flex";
+          } catch (err) {
+            msgEl.textContent = err.message;
+            msgEl.className = "alert alert-danger";
+            msgEl.style.display = "flex";
+          }
+        });
+      });
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        errEl.style.display = "none";
+        infoEl.style.display = "none";
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Signing in…";
+        try {
+          const res = await CPM_API.post("/api/auth/login", {
+            email: emailEl.value.trim(),
+            password: pwEl.value,
+          });
+          CPM_API.setSession(res.token, res.user);
+          window.location.href = CPM_AUTH.homeForRole(res.user.role);
+        } catch (err) {
+          errEl.textContent = err.message || "Unable to sign in.";
+          errEl.style.display = "flex";
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Sign In";
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

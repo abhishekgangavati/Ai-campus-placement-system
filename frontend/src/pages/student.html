@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Portal — CampusPilot AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <aside class="sidebar" id="portalSidebar">
+      <div class="sidebar-header">
+        <a href="/" class="brand brand-light">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg>
+          </span>
+          <span>CampusPilot AI</span>
+        </a>
+        <span class="sidebar-role">Student Portal</span>
+      </div>
+      <nav class="sidebar-nav" aria-label="Student Navigation">
+        <button class="sidebar-link active" data-view="dashboard" data-title="Student Dashboard">Dashboard</button>
+        <button class="sidebar-link" data-view="profile" data-title="My Academic Profile">My Profile</button>
+        <button class="sidebar-link" data-view="resume" data-title="Resume & AI Analyzer">Resume Analyzer</button>
+        <button class="sidebar-link" data-view="drives" data-title="Placement Drives">Placement Drives</button>
+        <button class="sidebar-link" data-view="applications" data-title="My Applications">My Applications</button>
+        <button class="sidebar-link" data-view="insights" data-title="AI Skill Insights">AI Skill Insights</button>
+        <button class="sidebar-link" data-view="notifications" data-title="Notifications">
+          Notifications <span class="sidebar-badge" id="notifBadge" style="display:none;">0</span>
+        </button>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-mini">
+          <strong id="sidebarUserName">Student</strong>
+          <span id="sidebarUserEmail">—</span>
+        </div>
+        <button class="btn btn-outline btn-sm btn-block" id="logoutBtn" style="background:rgba(255,255,255,0.08);border-color:rgba(169,205,184,0.3);color:#fff;">Sign Out</button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">☰</button>
+          <h1 class="topbar-title" id="topbarTitle">Student Dashboard</h1>
+        </div>
+        <div id="topbarMeta" style="font-size:0.86rem;color:var(--text-muted);"></div>
+      </header>
+
+      <main class="content">
+        <!-- Dashboard -->
+        <section class="view-panel active" data-view-panel="dashboard">
+          <div class="kpi-grid" id="stuKpis">
+            <div class="skeleton" style="height:108px;"></div>
+            <div class="skeleton" style="height:108px;"></div>
+            <div class="skeleton" style="height:108px;"></div>
+            <div class="skeleton" style="height:108px;"></div>
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Upcoming Eligible Drives</h2>
+                  <p class="card-subtitle">Verified against your academic profile and backlog count</p>
+                </div>
+                <button class="btn btn-outline btn-sm" id="dashViewAllDrives">View All</button>
+              </div>
+              <div id="dashDrivesList"><div class="skeleton" style="height:110px;"></div></div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Readiness &amp; Next Actions</h2>
+                  <p class="card-subtitle">Transparent preparation checklist (not an ML probability)</p>
+                </div>
+                <button class="btn btn-outline btn-sm" id="dashViewInsights">Full Insights</button>
+              </div>
+              <div id="dashReadinessBox"><div class="skeleton" style="height:110px;"></div></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Profile -->
+        <section class="view-panel" data-view-panel="profile">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Personal &amp; Academic Details</h2>
+                <p class="card-subtitle">Used by the backend eligibility checker for every drive application</p>
+              </div>
+            </div>
+            <form id="profileForm">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="pfName">Full name</label>
+                  <input type="text" id="pfName" required />
+                </div>
+                <div class="form-group">
+                  <label for="pfUsn">USN / Roll number</label>
+                  <input type="text" id="pfUsn" placeholder="1BG23CS001" />
+                </div>
+                <div class="form-group">
+                  <label for="pfDept">Department / Branch</label>
+                  <select id="pfDept">
+                    <option value="">Select branch</option>
+                    <option value="CSE">CSE</option><option value="ISE">ISE</option>
+                    <option value="ECE">ECE</option><option value="EEE">EEE</option>
+                    <option value="AI & ML">AI &amp; ML</option><option value="Data Science">Data Science</option>
+                    <option value="ME">ME</option><option value="Civil">Civil</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="pfBatch">Graduation batch year</label>
+                  <input type="number" id="pfBatch" min="2015" max="2035" />
+                </div>
+                <div class="form-group">
+                  <label for="pfCgpa">CGPA (0.0 – 10.0)</label>
+                  <input type="number" id="pfCgpa" step="0.01" min="0" max="10" />
+                </div>
+                <div class="form-group">
+                  <label for="pfBacklogs">Active backlogs</label>
+                  <input type="number" id="pfBacklogs" min="0" max="30" />
+                </div>
+                <div class="form-group">
+                  <label for="pfPhone">Phone number</label>
+                  <input type="text" id="pfPhone" placeholder="+91 98450 00000" />
+                </div>
+                <div class="form-group">
+                  <label for="pfPct">Equivalent percentage (optional)</label>
+                  <input type="number" id="pfPct" step="0.1" min="0" max="100" />
+                </div>
+                <div class="form-group full">
+                  <label for="pfBio">Short bio / career objective</label>
+                  <textarea id="pfBio" placeholder="Summarize your technical focus and career interests…"></textarea>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary" id="saveProfileBtn">Save Profile Changes</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Verified Skills</h2>
+                <p class="card-subtitle">Skills feed into job matching and skill-gap recommendations</p>
+              </div>
+            </div>
+            <form id="addSkillForm" style="display:flex;gap:0.65rem;flex-wrap:wrap;margin-bottom:1rem;">
+              <input type="text" id="newSkillInput" placeholder="Add skills (comma-separated, e.g., Python, Docker, SQL)" style="flex:1;min-width:240px;" />
+              <select id="newSkillProf" style="width:auto;">
+                <option value="Beginner">Beginner</option>
+                <option value="Intermediate" selected>Intermediate</option>
+                <option value="Advanced">Advanced</option>
+              </select>
+              <button type="submit" class="btn btn-primary">Add Skills</button>
+            </form>
+            <div id="skillsChipContainer" class="chip-list"></div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Projects</h2>
+                <button class="btn btn-outline btn-sm" id="addProjectBtn">+ Add Project</button>
+              </div>
+              <div id="projectsList"></div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Internships &amp; Certifications</h2>
+                <div style="display:flex;gap:0.4rem;">
+                  <button class="btn btn-outline btn-sm" id="addInternshipBtn">+ Internship</button>
+                  <button class="btn btn-outline btn-sm" id="addCertBtn">+ Cert</button>
+                </div>
+              </div>
+              <div id="expList"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Resume Analyzer -->
+        <section class="view-panel" data-view-panel="resume">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Upload &amp; Analyze Resume</h2>
+                <p class="card-subtitle">Supported formats: PDF, DOCX, TXT (max 5 MB). Files are stored privately outside public folders.</p>
+              </div>
+            </div>
+            <div class="dropzone" id="resumeDropzone" tabindex="0" role="button" aria-label="Upload resume file">
+              <input type="file" id="resumeFileInput" accept=".pdf,.docx,.txt" class="sr-only" />
+              <p style="font-weight:700;color:var(--forest);margin-bottom:0.35rem;">Drop your resume here, or click to browse</p>
+              <p style="font-size:0.85rem;color:var(--text-muted);margin:0;">We validate file content, extract text via NLP, and let you confirm every extracted skill.</p>
+            </div>
+            <div id="resumeUploadStatus" style="margin-top:1rem;"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Current Resume Analysis</h2>
+                <p class="card-subtitle">Review extracted skills and warnings before saving to your profile</p>
+              </div>
+              <button class="btn btn-outline btn-sm" id="reanalyzeBtn">Re-run Analysis</button>
+            </div>
+            <div id="resumeAnalysisBody"></div>
+          </div>
+        </section>
+
+        <!-- Placement Drives -->
+        <section class="view-panel" data-view-panel="drives">
+          <div class="filter-bar">
+            <input type="search" id="driveSearch" placeholder="Search role, company, or skill…" />
+            <select id="driveRoleFilter">
+              <option value="">All role types</option>
+              <option value="Full-Time">Full-Time</option>
+              <option value="Internship">Internship</option>
+            </select>
+            <select id="driveEligFilter">
+              <option value="">All drives</option>
+              <option value="eligible">Eligible only</option>
+            </select>
+          </div>
+          <div class="drive-grid" id="drivesGrid"><div class="skeleton" style="height:220px;"></div></div>
+        </section>
+
+        <!-- Applications -->
+        <section class="view-panel" data-view-panel="applications">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Application Tracker</h2>
+                <p class="card-subtitle">Track status updates and full review history across drives</p>
+              </div>
+            </div>
+            <div id="applicationsTableWrap"></div>
+          </div>
+        </section>
+
+        <!-- AI Skill Insights -->
+        <section class="view-panel" data-view-panel="insights">
+          <div class="alert alert-info">
+            <div>
+              <strong>Responsible AI Notice:</strong> Readiness indicators use a transparent rule-based checklist until a consented, labelled institutional dataset is supplied. Skill matches represent similarity estimates, not hiring probabilities.
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Placement-Readiness Checklist</h2>
+                  <p class="card-subtitle">Auditable preparation breakdown based on your live profile</p>
+                </div>
+              </div>
+              <div id="fullReadinessBody"></div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Priority Skill Gaps</h2>
+                  <p class="card-subtitle">Missing skills ranked by frequency across active campus drives</p>
+                </div>
+              </div>
+              <div id="skillGapBody"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Notifications -->
+        <section class="view-panel" data-view-panel="notifications">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Notifications &amp; Mentor Updates</h2>
+                <p class="card-subtitle">Application status alerts, welcome messages, and faculty guidance</p>
+              </div>
+              <button class="btn btn-outline btn-sm" id="markAllReadBtn">Mark All Read</button>
+            </div>
+            <div id="notificationsList"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/student.js"></script>
+</body>
+</html>

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusPilot AI — Campus Placement Management System</title>
+  <meta name="description" content="Centralized AI-assisted campus placement management platform connecting students, recruiters, faculty mentors, and placement officers with transparent eligibility verification and skill matching." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand" id="navBrand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+            <path d="M2 17l10 5 10-5"></path>
+            <path d="M2 12l10 5 10-5"></path>
+          </svg>
+        </span>
+        <span>CampusPilot AI</span>
+      </a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#workflow">How It Works</a></li>
+          <li><a href="#portals">Portals</a></li>
+          <li><a href="#responsible-ai">Responsible AI</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a href="/login" class="btn btn-outline btn-sm" id="navLoginBtn">Sign In</a>
+        <a href="/register" class="btn btn-primary btn-sm" id="navRegisterBtn">Get Started</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-eyebrow">Smart Recruitment &bull; Intelligent Skill Matching</div>
+          <h1 class="hero-title">Campus placements, organized and explained.</h1>
+          <p class="hero-lead">
+            Connect students, recruiters, faculty mentors, and placement officers in one centralized workspace — with automated eligibility checks, NLP resume analysis, transparent TF-IDF skill matching, and actionable career guidance.
+          </p>
+          <div class="hero-cta-row">
+            <a href="/register?role=student" class="btn btn-primary btn-lg" id="heroStudentCta">Join as Student</a>
+            <a href="/register?role=recruiter" class="btn btn-dark btn-lg" id="heroRecruiterCta">Recruiter Portal</a>
+            <a href="/login" class="btn btn-outline btn-lg" id="heroDemoCta">Try Demo Accounts</a>
+          </div>
+          <div class="hero-trust-row">
+            <div class="trust-item">
+              <strong>4 Role Portals</strong>
+              <span>Student, Recruiter, Mentor &amp; Admin</span>
+            </div>
+            <div class="trust-item">
+              <strong>Backend-Verified</strong>
+              <span>Configurable CGPA, branch &amp; backlog rules</span>
+            </div>
+            <div class="trust-item">
+              <strong>Human-in-the-Loop</strong>
+              <span>Explainable similarity &amp; audit trail</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img src="/assets/images/hero-campus-ai.jpg" alt="Editorial illustration of university students and career advisors connecting through an intelligent digital placement platform" />
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="features">
+      <div class="container">
+        <div class="section-header centered">
+          <div class="section-label">Core Capabilities</div>
+          <h2 class="section-title">Everything a modern placement cell needs</h2>
+          <p>Built from the ground up with separated presentation, backend business rules, and independent AI decision-support services.</p>
+        </div>
+        <div class="grid-3">
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+            </div>
+            <h3>NLP Resume Parsing</h3>
+            <p>Upload PDF, DOCX, or TXT resumes into private storage. Extract text, flag scanned documents cleanly, and let students review every detected skill before saving.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <h3>Automated Eligibility Engine</h3>
+            <p>Configure branch, minimum CGPA, backlog limit, graduation batch, and application deadline per drive. Eligibility is always re-checked server-side on submission.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </div>
+            <h3>TF-IDF Job-Skill Matching</h3>
+            <p>Combine structured required-skill overlap with Scikit-learn TF-IDF cosine similarity to highlight matched skills, missing skills, and clear alignment bands.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+            </div>
+            <h3>Placement Analytics</h3>
+            <p>Monitor student registrations, active drives, shortlist funnels, confirmed offers, department breakdowns, and top demanded skills with CSV export controls.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            </div>
+            <h3>Skill-Gap Guidance</h3>
+            <p>Turn missing skills across live campus drives into prioritized learning roadmaps with practical project ideas and estimated preparation timelines.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3>Security &amp; Audit Trail</h3>
+            <p>Role-based API access, password hashing, magic-byte file verification, private resume downloads, and complete audit logging for shortlist changes.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="workflow">
+      <div class="container">
+        <div class="split-showcase">
+          <div>
+            <div class="section-label">End-to-End Flow</div>
+            <h2 class="section-title">From profile creation to placement outcome</h2>
+            <p>Every interaction flows through validated backend APIs so placement records stay consistent, auditable, and easy to act on.</p>
+            <div class="step-list">
+              <div class="step-item">
+                <span class="step-num">1</span>
+                <div>
+                  <h4>Build profile &amp; upload resume</h4>
+                  <p>Students record academic details, projects, and certifications, then verify NLP-extracted skills.</p>
+                </div>
+              </div>
+              <div class="step-item">
+                <span class="step-num">2</span>
+                <div>
+                  <h4>Publish drives with structured rules</h4>
+                  <p>Recruiters define job requirements and eligibility cutoffs; placement officers approve and publish.</p>
+                </div>
+              </div>
+              <div class="step-item">
+                <span class="step-num">3</span>
+                <div>
+                  <h4>Verify eligibility &amp; compare skills</h4>
+                  <p>Backend checks enforce criteria and surface matched vs. missing skills alongside similarity estimates.</p>
+                </div>
+              </div>
+              <div class="step-item">
+                <span class="step-num">4</span>
+                <div>
+                  <h4>Human review, notifications &amp; analytics</h4>
+                  <p>Authorized reviewers confirm shortlists while students receive updates and officers track department outcomes.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="showcase-img">
+            <img src="/assets/images/campus-recruitment.jpg" alt="University students collaborating with faculty mentors and reviewing career portfolios in a sunlit campus atrium" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark" id="portals">
+      <div class="container">
+        <div class="section-header centered">
+          <div class="section-label">Dedicated Workspaces</div>
+          <h2 class="section-title">Four role-specific portals, one source of truth</h2>
+          <p>Each stakeholder sees exactly the tools and authorized data required for their role.</p>
+        </div>
+        <div class="grid-4">
+          <div class="role-card">
+            <div>
+              <h3>Student</h3>
+              <p>Academic profile, resume analyzer, eligible drives, application status history, readiness checklist, and skill-gap roadmap.</p>
+            </div>
+            <a href="/login?role=student" class="btn btn-primary btn-sm">Student Sign In</a>
+          </div>
+          <div class="role-card">
+            <div>
+              <h3>Recruiter</h3>
+              <p>Company profile, drive creation with structured eligibility rules, applicant review, and AI-assisted similarity breakdown.</p>
+            </div>
+            <a href="/login?role=recruiter" class="btn btn-primary btn-sm">Recruiter Sign In</a>
+          </div>
+          <div class="role-card">
+            <div>
+              <h3>Faculty Mentor</h3>
+              <p>Monitor cohort readiness, identify students who need support, and send actionable preparation guidance notes.</p>
+            </div>
+            <a href="/login?role=mentor" class="btn btn-primary btn-sm">Mentor Sign In</a>
+          </div>
+          <div class="role-card">
+            <div>
+              <h3>Placement Officer</h3>
+              <p>Approve companies and drives, monitor placement funnels, inspect department metrics, audit events, and export CSV reports.</p>
+            </div>
+            <a href="/login?role=admin" class="btn btn-primary btn-sm">Admin Sign In</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="responsible-ai">
+      <div class="container">
+        <div class="responsible-banner">
+          <div>
+            <div class="section-label">Responsible AI Commitment</div>
+            <h2 class="section-title" style="font-size:1.75rem;">Decision support — never automated rejection</h2>
+            <p>
+              Job-match outputs are clearly labelled as <strong>similarity measures</strong>, not hiring probabilities. Placement-readiness defaults to a transparent, auditable checklist until consented, representative institutional data is provided for model training.
+            </p>
+            <p style="margin-bottom:0;font-size:0.9rem;">
+              Every shortlist and selection action remains under authorized human review with full audit-event logging.
+            </p>
+          </div>
+          <div class="showcase-img" style="box-shadow:var(--shadow-sm);">
+            <img src="/assets/images/career-growth.jpg" style="height:240px;" alt="Illustration of ascending botanical terraces symbolizing continuous career skill growth" />
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="brand brand-light">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+              <path d="M2 17l10 5 10-5"></path>
+              <path d="M2 12l10 5 10-5"></path>
+            </svg>
+          </span>
+          <span>CampusPilot AI</span>
+        </div>
+        <div style="display:flex;gap:1.5rem;flex-wrap:wrap;font-size:0.9rem;">
+          <a href="#features" style="color:var(--mint-deep);">Features</a>
+          <a href="#workflow" style="color:var(--mint-deep);">Workflow</a>
+          <a href="/login" style="color:var(--mint-deep);">Sign In</a>
+          <a href="/register" style="color:var(--mint-deep);">Register</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Smart Recruitment &bull; Intelligent Matching &bull; Career Growth</span>
+        <span>Built per AI-Based Campus Placement Management System PRD v1.2</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

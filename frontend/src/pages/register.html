@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account — CampusPilot AI</title>
+  <meta name="description" content="Register as a Student, Recruiter, or Faculty Mentor on the Campus Placement Management System." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+</head>
+<body>
+  <div class="auth-shell">
+    <aside class="auth-visual-panel">
+      <a href="/" class="brand brand-light">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path>
+          </svg>
+        </span>
+        <span>CampusPilot AI</span>
+      </a>
+      <div>
+        <h1>Start smarter campus placement journeys.</h1>
+        <p>Create your account to manage student profiles, analyze resumes, publish drives, or mentor upcoming graduates.</p>
+        <img src="/assets/images/career-growth.jpg" alt="Botanical staircase symbolizing student skill growth and career readiness" />
+      </div>
+      <div style="font-size:0.84rem;color:var(--sage);">
+        Administrator accounts are provisioned by the institution — self-registration is restricted to Student, Recruiter, and Mentor roles.
+      </div>
+    </aside>
+
+    <main class="auth-form-panel">
+      <div style="margin-bottom:1.25rem;">
+        <a href="/" style="font-size:0.88rem;font-weight:600;">&larr; Back to Home</a>
+      </div>
+      <h2>Create account</h2>
+      <p>Select your role and enter your basic details.</p>
+
+      <div id="regError" class="alert alert-danger" style="display:none;" role="alert"></div>
+
+      <form id="registerForm" novalidate>
+        <div class="form-group">
+          <label for="regRole">I am registering as</label>
+          <select id="regRole" name="role">
+            <option value="student">Student</option>
+            <option value="recruiter">Company / Recruiter</option>
+            <option value="mentor">Faculty / Mentor</option>
+          </select>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="regName">Full name</label>
+            <input type="text" id="regName" placeholder="e.g., Kavya Rao" required />
+            <span class="field-error" id="err-name"></span>
+          </div>
+          <div class="form-group">
+            <label for="regEmail">Institutional / work email</label>
+            <input type="email" id="regEmail" placeholder="kavya@campus.edu" required />
+            <span class="field-error" id="err-email"></span>
+          </div>
+        </div>
+
+        <div id="studentFields" class="form-grid">
+          <div class="form-group">
+            <label for="regUsn">USN / Roll number</label>
+            <input type="text" id="regUsn" placeholder="1BG23CS099" />
+          </div>
+          <div class="form-group">
+            <label for="regDept">Department / Branch</label>
+            <select id="regDept">
+              <option value="CSE">CSE</option>
+              <option value="ISE">ISE</option>
+              <option value="ECE">ECE</option>
+              <option value="EEE">EEE</option>
+              <option value="AI & ML">AI &amp; ML</option>
+              <option value="Data Science">Data Science</option>
+              <option value="ME">ME</option>
+              <option value="Civil">Civil</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="recruiterFields" class="form-grid" style="display:none;">
+          <div class="form-group">
+            <label for="regCompany">Company name</label>
+            <input type="text" id="regCompany" placeholder="e.g., Horizon Labs" />
+          </div>
+          <div class="form-group">
+            <label for="regIndustry">Industry</label>
+            <input type="text" id="regIndustry" placeholder="e.g., Software & SaaS" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="regPassword">Password</label>
+          <div class="password-wrap">
+            <input type="password" id="regPassword" placeholder="Minimum 8 chars with letter & number" required />
+            <button type="button" class="password-toggle" id="toggleRegPw">Show</button>
+          </div>
+          <span class="field-error" id="err-password"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block btn-lg" id="regSubmitBtn">Create Account</button>
+      </form>
+
+      <p style="margin-top:1.25rem;font-size:0.9rem;text-align:center;">
+        Already have an account? <a href="/login" style="font-weight:600;">Sign in</a>
+      </p>
+    </main>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script>
+    (function () {
+      const roleSelect = document.getElementById("regRole");
+      const stuFields = document.getElementById("studentFields");
+      const recFields = document.getElementById("recruiterFields");
+      const errBanner = document.getElementById("regError");
+      const submitBtn = document.getElementById("regSubmitBtn");
+      const pwInput = document.getElementById("regPassword");
+
+      function syncRoleFields() {
+        const r = roleSelect.value;
+        stuFields.style.display = r === "student" ? "grid" : "none";
+        recFields.style.display = r === "recruiter" ? "grid" : "none";
+      }
+
+      const initialRole = new URLSearchParams(window.location.search).get("role");
+      if (initialRole && ["student", "recruiter", "mentor"].includes(initialRole)) {
+        roleSelect.value = initialRole;
+      }
+      syncRoleFields();
+      roleSelect.addEventListener("change", syncRoleFields);
+
+      document.getElementById("toggleRegPw").addEventListener("click", (e) => {
+        const isPw = pwInput.type === "password";
+        pwInput.type = isPw ? "text" : "password";
+        e.target.textContent = isPw ? "Hide" : "Show";
+      });
+
+      document.getElementById("registerForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        errBanner.style.display = "none";
+        ["name", "email", "password"].forEach((k) => {
+          const el = document.getElementById(`err-${k}`);
+          if (el) el.textContent = "";
+        });
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Creating account…";
+        try {
+          const payload = {
+            role: roleSelect.value,
+            name: document.getElementById("regName").value.trim(),
+            email: document.getElementById("regEmail").value.trim(),
+            password: pwInput.value,
+            usn: document.getElementById("regUsn").value.trim(),
+            department: document.getElementById("regDept").value,
+            company_name: document.getElementById("regCompany").value.trim(),
+            industry: document.getElementById("regIndustry").value.trim(),
+          };
+          const res = await CPM_API.post("/api/auth/register", payload);
+          CPM_API.setSession(res.token, res.user);
+          window.location.href = CPM_AUTH.homeForRole(res.user.role);
+        } catch (err) {
+          errBanner.textContent = err.message || "Registration failed.";
+          errBanner.style.display = "flex";
+          if (err.fieldErrors) {
+            Object.entries(err.fieldErrors).forEach(([field, msg]) => {
+              const el = document.getElementById(`err-${field}`);
+              if (el) el.textContent = msg;
+            });
+          }
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Create Account";
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
